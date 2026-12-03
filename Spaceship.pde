@@ -23,6 +23,8 @@ class Spaceship extends Floater
  public double getX() { return myCenterX;}
  public double getY() { return myCenterY;}
  public double getPointDirection(){ return myPointDirection;}
+ public double getspeedX() { return myXspeed;}
+ public double getspeedY() { return myYspeed;}
     
 public void hyperspace(){
   myCenterX = (float)(Math.random()*400);
