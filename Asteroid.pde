@@ -17,8 +17,8 @@ class Asteroid extends Floater {
   myColor = 150;
   myCenterX = Math.random()*400;
   myCenterY = Math.random()*400;
-  myXspeed = Math.random()*4 -2;
-  myYspeed = Math.random()*4 -2;
+  myXspeed = Math.random()*2 -2;
+  myYspeed = Math.random()*2 -2;
   myPointDirection = Math.random()*360;
   rotationSpeed = Math.random()*4 -2;
   }
@@ -26,10 +26,6 @@ class Asteroid extends Floater {
   super.move();
   turn(rotationSpeed);
   }
-  public double getX() {
-    return myCenterX;
-  }
-  public double getY() {
-    return myCenterY;
-  }
+  public double getX() { return myCenterX; }
+  public double getY() { return myCenterY;}
 }
