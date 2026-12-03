@@ -1,10 +1,11 @@
 Spaceship bob = new Spaceship();
 Asteroid rocks = new Asteroid();
+ArrayList<Bullet> shots = new ArrayList<Bullet>();
 ArrayList<Asteroid> asteroids = new ArrayList<Asteroid>();
 Star[] stars = new Star[100];
  public void setup() 
 {
-  size(400,400);
+  size(500,500);
   background(0);
   for(int i = 0; i <100; i++) {
     stars[i] = new Star ();}
@@ -31,9 +32,18 @@ public void draw()
    asteroids.get(i).move();
    asteroids.get(i).show();
   }
-  }
+  for (int c = 0; c< shots.size(); c++){
+    shots.get(c).move();
+    shots.get(c).show();
+     float s = dist((float)Bullet.getX(), (float)Bullet.getY(), (float)shots.get(c).getspeedX(), (float)shots.get(c).getspeedY());
+  if(s<10){
+    Bullet.remove(c);
 }
-public void keyPressed(){
+}
+}
+}
+public void keyPressed()
+{
   if(key == 'a' || keyCode ==LEFT )
     bob.turn(-5);
   if(key == 'd' || keyCode ==RIGHT )
@@ -42,6 +52,8 @@ public void keyPressed(){
     bob.accelerate(0.5);
   if(key == 's' || keyCode ==DOWN )
     bob.accelerate(-0.5);
-  if(key==' ')
+  if(key== ENTER)
     bob.hyperspace();
+  if (key == ' ')
+     shots.add(new Bullet(bob));
 }
