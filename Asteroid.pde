@@ -1,31 +1,64 @@
-class Asteroid extends Floater {
-  private double rotationSpeed;
-  public Asteroid () {
-  corners = 5;
-  xCorners = new int[corners];
-  yCorners = new int[corners];
-  xCorners[0] = -11;
-  yCorners[0] = -8;
-  xCorners[1] = -6;
-  yCorners[1] = -2;
-  xCorners[2] = -7;
-  yCorners[2] = 6;
-  xCorners[3] = 4;
-  yCorners[3] = 5;
-  xCorners[4] = 12;
-  yCorners[4] = 0;
-  myColor = 150;
-  myCenterX = Math.random()*400;
-  myCenterY = Math.random()*400;
-  myXspeed = Math.random()*2 -2;
-  myYspeed = Math.random()*2 -2;
-  myPointDirection = Math.random()*360;
-  rotationSpeed = Math.random()*4 -2;
+Spaceship bob = new Spaceship();
+Asteroid rocks = new Asteroid();
+ArrayList<Bullet> shots = new ArrayList<Bullet>();
+ArrayList<Asteroid> asteroids = new ArrayList<Asteroid>();
+Star[] stars = new Star[100];
+ public void setup() 
+{
+  size(500,500);
+  background(0);
+  for(int i = 0; i <100; i++) {
+    stars[i] = new Star ();}
+  for(int a = 0; a<2; a++){
+    asteroids.add(new Asteroid());
+
   }
-  public void move(){
-  super.move();
-  turn(rotationSpeed);
+}
+public void draw() 
+{
+  background(0);
+  for(int i = 0; i<100;i++){
+    stars[i].show();}
+  bob.move();
+  bob.show();
+  
+  for(int i = asteroids.size()-1; i>=0; i--){
+  Asteroid a = asteroids.get(i);
+  float d = dist((float)bob.getX(), (float)bob.getY(), (float)asteroids.get(i).getX(), (float)asteroids.get(i).getY());
+  if(d<10){
+    asteroids.remove(i);
   }
-  public double getX() { return myCenterX; }
-  public double getY() { return myCenterY;}
+  else{
+   asteroids.get(i).move();
+   asteroids.get(i).show();
+  }
+  for (int c = 0; c< shots.size(); c++){
+    shots.get(c).move();
+    shots.get(c).show();
+     float s = dist((float)asteroids.get(i).getX(), 
+                    (float)asteroids.get(i).getY(), 
+                    (float)shots.get(c).getX(),
+                    (float)shots.get(c).getY());
+  if(s<10){
+    shots.remove(c);
+    asteroids.remove(i);
+    break;
+}
+}
+}
+}
+public void keyPressed()
+{
+  if(key == 'a' || keyCode ==LEFT )
+    bob.turn(-5);
+  if(key == 'd' || keyCode ==RIGHT )
+    bob.turn(5);
+  if(key == 'w' || keyCode ==UP )
+    bob.accelerate(0.5);
+  if(key == 's' || keyCode ==DOWN )
+    bob.accelerate(-0.5);
+  if(key== ENTER)
+    bob.hyperspace();
+  if (key == ' ')
+     shots.add(new Bullet(bob));
 }
