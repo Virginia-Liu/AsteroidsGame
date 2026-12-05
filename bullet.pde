@@ -5,9 +5,11 @@ public class Bullet extends Floater {
    myXspeed = theShip.getspeedX();
    myYspeed = theShip.getspeedY();
    myPointDirection = theShip.getPointDirection();
-   accelerate(.6);
+   accelerate(6.0);
   }  
   public void show(){
     ellipse((float)myCenterX, (float)myCenterY,5,5);
   }
+  public double getX() { return myCenterX; }
+  public double getY() { return myCenterY;}
 }
