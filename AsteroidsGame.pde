@@ -35,9 +35,14 @@ public void draw()
   for (int c = 0; c< shots.size(); c++){
     shots.get(c).move();
     shots.get(c).show();
-     float s = dist((float)Bullet.getX(), (float)Bullet.getY(), (float)shots.get(c).getspeedX(), (float)shots.get(c).getspeedY());
+     float s = dist((float)asteroids.get(i).getX(), 
+                    (float)asteroids.get(i).getY(), 
+                    (float)shots.get(c).getX(),
+                    (float)shots.get(c).getY());
   if(s<10){
-    Bullet.remove(c);
+    shots.remove(c);
+    asteroids.remove(i);
+    break;
 }
 }
 }
