@@ -9,7 +9,7 @@ Star[] stars = new Star[100];
   background(0);
   for(int i = 0; i <100; i++) {
     stars[i] = new Star ();}
-  for(int a = 0; a<2; a++){
+  for(int a = 0; a<5; a++){
     asteroids.add(new Asteroid());
 
   }
@@ -42,9 +42,15 @@ public void draw()
   if(s<10){
     shots.remove(c);
     asteroids.remove(i);
+    asteroids.add(new Asteroid());
     break;
 }
 }
+}
+if(asteroids.size() ==0){
+  for(int a = 0; a<5;a++){
+    asteroids.add(new Asteroid());
+  }
 }
 }
 public void keyPressed()
